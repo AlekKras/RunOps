@@ -1,0 +1,26 @@
+# Artifact Name Policy - Allowlist
+# Defenders should enforce strict naming conventions for build artifacts
+# to prevent data exfiltration via filenames.
+
+# 1. ALLOWED PATTERNS
+# -------------------
+# Only allow alphanumeric, dashes, dots, and underscores.
+# Must start with a letter.
+# Length limit: 64 chars max.
+^[a-zA-Z][a-zA-Z0-9_\-\.]{0,63}$
+
+# 2. REQUIRED PREFIXES (Optional but recommended)
+# --------------------
+# Example: Enforce that all artifacts start with 'build-', 'test-', or 'logs-'
+# ^(build|test|logs)-[a-zA-Z0-9_\-\.]+$
+
+# 3. DENYLIST (Red Flags)
+# -----------------------
+# Attackers often use:
+# - High entropy hex strings (32 chars of hex is suspicious)
+# - "exfil", "secret", "dump"
+# - Hidden files (starting with dot)
+
+# Regex to FLAG suspicious names (Negative Lookahead logic if supported, or use separate blocking regex):
+# Matches 32+ contiguous hex characters (High Entropy Indicator)
+# [a-fA-F0-9]{32,}
